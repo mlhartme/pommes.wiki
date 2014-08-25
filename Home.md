@@ -42,12 +42,13 @@ Use the mounting commands =mount=, =umount= and =remount= to maintain this list 
 
 <verbatim>
 mhm@walter ~/Projects/sales/tools/pommes $ pomes
-pom database. 
+Pom database. 
 
 Usage: 
   'pommes' ['-v'|'-e'] command args*
 search commands
   'find' substring      prints projects who's coordinates or scm url contains substring
+  'query' query         prints projects matching the specified lucene query
   'users' gav?          prints projects that use the specified artifact (gav defaults to current project)
 mount commands
   'mount' ('-match' str)? url dir? 
@@ -62,16 +63,23 @@ mount commands
 svn commands
   'status' dir?         check checkouts under the specified directory against svn.
   'update' dir?         updates checkouts under the specified directory form svn
-admin commands
-  'create' '-global'? url*
-                        creates a new registry containing the projects found under the specified urls;
+database commands
+  'database-clear'
+                        creates a new empty database
+  'database-add' url*
+                        adds projects found under the specified urls to the database;
                         use '-' pattern to exclude from the url before;
                         (urls default to all ciso urls if not specified)
+  'database-remove' url*
+                        removes all documents prefixed with one of the specified urls
+
+update options (for all aearch and database commands:
+  default behavior      one read update from global database per day, no write updates to the global database
+  '-global'             perform read/write update from/to global database
+  '-local'              neither read- nor write updates from/to global database
 
 environment:
-  POMMES_GLOBAL        where to store the global database file.
+  POMMES_GLOBAL         where to store the global database file.
+
+Home: https://github.com/mlhartme/pommes
 </verbatim>
-
----++ History
-
-This is a merger of <nop>YpFind and the Maven Used-By Plugin.
