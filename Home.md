@@ -32,7 +32,7 @@ Use the mounting commands =mount=, =umount= and =remount= to maintain this list 
 
 ---++ Usage message
 
-<verbatim>
+`
 mhm@walter ~/Projects/sales/tools/pommes $ pomes
 Pom database. 
 
@@ -74,4 +74,4 @@ environment:
   POMMES_GLOBAL         where to store the global database file.
 
 Home: https://github.com/mlhartme/pommes
-</verbatim>
+`
