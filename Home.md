@@ -8,28 +8,20 @@ Pommes is a database for pom files. You usually setup automatic updates from svn
 
 Find projects whose name contains =sushi=:
 
-<verbatim>
-  pommes find sushi
-</verbatim>
+`pommes find sushi`
 
 To list all projects in the database, you can use
 
-<verbatim>
-  pommes find ""
-</verbatim>
+`pommes find ""`
 
 You can find all projects that use sushi as a dependency:
 
-<verbatim>
-  pommes users net.oneondone:sushi
-</verbatim>
+`pommes users net.oneondone:sushi`
 
 All search commands have a =-checkout= option to print the location of the search result on your hard disk instead of it's coordinates.
 E.g.
 
-<verbatim>
-  pommes users -checkout net.oneondone:jasmin:3.0.7
-</verbatim>
+`pommes users -checkout net.oneondone:jasmin:3.0.7`
 
 prints a list of directories. It yields an error if one of the search results is not on your disk. If you have multiple checkouts for a search result, all of them will be printed.
 
