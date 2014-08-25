@@ -25,12 +25,12 @@ E.g.
 
 prints a list of directories. It yields an error if one of the search results is not on your disk. If you have multiple checkouts for a search result, all of them will be printed.
 
----+++ Mounting
+### Mounting
 
 Pommes maintains a list of mount points (in =~/.pommes.mounts=) to provide bulk-svn operations. 
 Use the mounting commands =mount=, =umount= and =remount= to maintain this list and the corresponding checkouts.
 
----++ Usage message
+## Usage message
 
     mhm@walter ~/Projects/sales/tools/pommes $ pomes
     Pom database. 
