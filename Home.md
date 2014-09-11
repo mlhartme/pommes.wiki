@@ -34,43 +34,49 @@ Use the mounting commands =mount=, =umount= and =remount= to maintain this list 
 
     mhm@walter ~/Projects/sales/tools/pommes $ pomes
     Pom database. 
-    
+
     Usage: 
       'pommes' ['-v'|'-e'] command args*
     search commands
-      'find' substring      prints projects who's coordinates or scm url contains substring
-      'query' query         prints projects matching the specified lucene query
-      'users' gav?          prints projects that use the specified artifact (gav defaults to current project)
+      'find' query          prints projects matching this query
+      'users' '-all'? '-branch'? gav?
+                            prints projects that use the specified artifact as a dependency of parent
+                            use -branch to search in branch projects only
+                            use -all to search all projects; default is to search trunk projects only
+                            (gav defaults to current project)
     mount commands
-      'mount' ('-match' str)? url dir? 
-                            adds a new mount point with checkouts of all trunks under the specified url;
-                            dir default to current directory;
+      'mount' ('-match' query)? root?
+                            mounts all matching projects under the specified root directory;
+                            directory defaults to the current directory; skips existing checkouts;
+                            asks before changing anything on your disk;
+      'umount' '-stale'? root?
+                            removes all or stale checkouts under the specified root directory;
+                            fails for checkouts with uncommitted changed;
+                            a checkout is stale if the project has been removed from the database;
                             asks before changing anything on your disk
-      'umount' dir?         removes all mount points and checkouts under dir (default is current directory)
-                            asks before changing anything on your disk
-      'remount' dir?        checks all mount points under dir (default is current directory) for projects
-                            added to - or removed from - the registry and add - or removes - checkouts;
-                            asks before changing anything on your disk
-    svn commands
-      'status' dir?         check checkouts under the specified directory against svn.
-      'update' dir?         updates checkouts under the specified directory form svn
+      'status' root?        prints all checkouts under the specified directory, along C or ? markers
+      'goto' query          prompts to select a matching project and checks it out when necessary
     database commands
       'database-clear'
                             creates a new empty database
-      'database-add' url*
+      'database-add' url* '-withBranches'?
                             adds projects found under the specified urls to the database;
                             use '-' pattern to exclude from the url before;
                             (urls default to all ciso urls if not specified)
       'database-remove' url*
                             removes all documents prefixed with one of the specified urls
-    
+
     update options (for all aearch and database commands:
       default behavior      one read update from global database per day, no write updates to the global database
       '-global'             perform read/write update from/to global database
       '-local'              neither read- nor write updates from/to global database
-    
+
+    query:
+      gav?origin?           optional substring of groupId:artifactId:version 
+                            optionally followed WITHOUT BLANK by origin.
+      '%' string            for experts: Lucene query
+    origin:
+      '@' substring         substring in svn url of this project, default is trunk
+
     environment:
       POMMES_GLOBAL         where to store the global database file.
-    
-    Home: https://github.com/mlhartme/pommes
-
