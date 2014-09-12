@@ -4,10 +4,17 @@ Pommes is a database for pom files. You usually setup automatic updates from svn
 
 ## Usage
 
+
 ### Setup
 
-Setup steps
-* download the application file from [maven central](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22net.oneandone%22%20AND%20a%3A%22pommes%22) 
+Prerequisites
+* Java 7 or higher
+* Linux or Mac
+
+Install the application
+* download the latest`application.sh` file from [maven central](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22net.oneandone%22%20AND%20a%3A%22pommes%22) 
+* save it with names `pommes` into a directory that's in your path; make sure it's executable
+* test it by running `pommes version`
 
 ### Searching
 
