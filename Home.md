@@ -5,7 +5,7 @@ Pommes is a pom database tool. It's a command line tool with commands to
 * search the database by coordinates, dependencies or svn location 
 * perform bulk-svn operations, e.g. checkout all trunks
 
-The database is a Lucene Database
+The database is a Lucene database.
 
 ## Setup
 
