@@ -1,23 +1,25 @@
-# Pom Database
+# Pommes
 
-Pommes is a database for pom files. You usually setup automatic updates from svn and can then use `pommes` to search projects and perform bulk-svn operations.
+Pommes is a pom database tool. It's a command line tool with commands to
+* crawl svn and add matching pom file to the database
+* search the database by coordinates, dependencies or svn location 
+* perform bulk-svn operations, e.g. checkout all trunks
 
-## Usage
+The database is a Lucene Database
 
-
-### Setup
+## Setup
 
 Prerequisites
 * Java 7 or higher
 * Linux or Mac
 
-#### Install the application
+### Install the application
 
 * download the latest`application.sh` file from [maven central](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22net.oneandone%22%20AND%20a%3A%22pommes%22) 
 * save it with names `pommes` into a directory that's in your path; make sure it's executable
 * try running `pommes version`, it should print the version information
 
-#### Setup database
+### Setup database
 
 Use `pommes database-add https://svn.mycompany.org/` to add your poms to the database.
 Now you're ready to use pommes on your machine.
@@ -26,6 +28,8 @@ Optionally, you can also setup a global database, so others can use it too.
 In this case, define an environment variable POMMES_GLOBAL pointing to zip file in a webdav location and run you database command with the `-upload` option to get the database automatically uploaded to this location. Other users on other machines automatically download this file and this share the same database.
 
 You might want to setup a cronjob to run this automatically every night. You can also add post-commit hooks to trigger database-add call immediatly.
+
+## Usage
 
 ### Searching
 
