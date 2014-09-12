@@ -19,11 +19,11 @@ Prerequisites
 * save it with names `pommes` into a directory that's in your path; make sure it's executable
 * try running `pommes version`, it should print the version information
 * define a shell `goto` shell function 
-    goto () 
-    { 
-        pommes goto $1 || return 1;
-        source ~/.pommes.goto
-    }
+     goto () 
+     { 
+         pommes goto $1 || return 1;
+         source ~/.pommes.goto
+     }
 
 ### Setup database
 
