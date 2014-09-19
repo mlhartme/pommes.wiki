@@ -55,7 +55,7 @@ You can find all projects that use sushi as a dependency:
 
 ### Mounting
 
-Pommes maintains a list of mount points (in =~/.pommes.fstab=) to provide bulk-svn operations. 
+Pommes maintains a list of mount points (in `~/.pommes.fstab`) to provide bulk-svn operations. 
 
 ## Usage message
 
