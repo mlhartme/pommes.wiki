@@ -1,7 +1,7 @@
 # Pommes
 
 Pommes is a pom database tool. It's a command line tool with commands to
-* crawl svn and add matching pom file to the database
+* crawl svn and add matching poms to the database
 * search the database by coordinates, dependencies or svn location 
 * perform bulk-svn operations, e.g. checkout all trunks
 
@@ -17,7 +17,7 @@ Prerequisites
 
 * download the latest`application.sh` file from [maven central](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22net.oneandone%22%20AND%20a%3A%22pommes%22) 
 * save it with names `pommes` into a directory that's in your path; make sure it's executable
-* try running `pommes version`, it should print the version information
+* test it by running `pommes version`, it should print the version information
 * define a `goto` shell function
 
       goto () 
