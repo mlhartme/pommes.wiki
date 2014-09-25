@@ -30,20 +30,20 @@ Install the application
 
 Pommes provides three database commands: `database-add` and `database-remove` to add and remove projects, and `database-clear` to remove all projects from the database.
 
-Use `pommes database-add https://svn.mycompany.org/some/path` to crawl the specified svn url and add the resulting projects to your database. Now you're ready to use pommes on your machine. E.g. you can use `pommes find ""` to list all projects in the database. Note that database-add updates projects if they are already in the database, so you don't get duplicate projects.
+Use `pommes database-add https://svn.mycompany.org/some/path` to crawl the specified svn url and add the resulting projects to your database. Now you're ready to use pommes on your machine. E.g. you can use `pommes find ""` to list all projects in the database. Note that `database-add` overwrites projects if already in the database, so you don't get duplicate projects from duplicate add commands.
 
-By default, database commands modify your local database only. In addition, you can setup a global database, so others can use it too. In this case, define an environment variable POMMES_GLOBAL and points to a zip file in a webdav location. Then run your database commands with the `-upload` option to modify both the local and the global database. Other users on other machines - with the same POMMES_GLOBAL environment variable - automatically initialize their local database from the global one.
+By default, database commands modify your local database only. In addition, you can setup a global database, so others can use it too. In this case, define an environment variable `POMMES_GLOBAL` and points to a zip file in a webdav location. Then run your database commands with the `-upload` option to modify both the local and the global database. Other users on other machines - with the same `POMMES_GLOBAL` environment variable - automatically initialize their local database from the global one.
 
-You might want to setup a cron job to set up your database automatically every night. and you can setup post-commit hooks to trigger database-add (and database-remove) calls after every pom.xml change.
+You might want to setup a cron job to fill your database automatically every night. And you can setup post-commit hooks to trigger `database-add` and `database-remove` calls after every pom.xml change.
 
 ## Find Command
 
 Pommes stores three fields for every project added to the database:
 * the origin, i.e. the svn url of the pom.xml
 * the coordinates, i.e. groupId:artifactId:version
-+ the dependencies, i.e. coordinates of all dependencies and the parent.
++ the dependencies, i.e. coordinates of all direct dependencies and the parent.
 
-`pommes find foo` lists all projects that have a `foo` substring in their origin or coordinates.
+First of all: `pommes find foo` lists all projects that have a `foo` substring in their origin or coordinates.
 
 Next, you can search for specific fields:
 * `pommes find @bar` lists projects with a `bar` substring in their origin
@@ -53,22 +53,28 @@ Next, you can search for specific fields:
 Finally, you can combine queries with `+`. 
 
 Example queries:
-* :-sushi+@/trunk/ lists projects in trunk that have a sushi dependency. 
-* :=sushi+@trunk same as before, but also lists projects with origins like `.../trunk-old/...`
-* :=sushi+trunk samee as before, but also lists projects whose coordinates contain `trunk`
+* :-sushi+@/trunk/ lists trunk projects that have a sushi dependency. 
+* :=sushi+@trunk same as before, but also matches projects with origins like `.../trunk-old/...`
+* :=sushi+trunk same as before, but also matches projects whose coordinates contain `trunk`
 
 ## Mount commands
 
-Use the 'mount' command to checkout all projects matching your query.
+You can use mount commands to perform bulk-svn operations, like checking out all branches.
 
-Before you can use this command, you have to create a file `~/.pommes.fstab` in your home directory. This file configures where you want checkouts to show up on your disk. For example
+### fstab 
+
+Before you can use mount commands, you have to create a file `~/.pommes.fstab` in your home directory. This file configures where you want checkouts to show up on your disk. For example
 
     https://svn.first.org/some/path` /home/foo/pommes/first
     https://svn.second.com/other/path` /home/foo/pommes/second
 
-tells Pommes checkouts from `https://svn.mycompany.org/some/path` into the `first` directory, and checkouts from `https://svn.second.com/other/path` into the `second`directory.
+tells Pommes checkout project under `https://svn.first.org/some/path` into the `first` directory, and checkouts from `https://svn.second.com/other/path` into the `second`directory. For example, a project in 'https://svn.first.org/some/path/apps/foo' would be checked out to `/home/foo/pommes/first/apps/foo`
 
-Now you can run `pommes mount @trunk` to checkout all trunks. Note that you'll get an error message if you have matches without a mount point configured.
+### Mount
+
+`pommes mount @/trunk/` checks out all trunks. Note that you'll get an error message if you have matches without a mount point configured.
+
+Before changing anything on your disk, the mount command presents a selection of the checkouts to perform, any you can pick one, multiple of all of them. Or you can abort.
 
 ### Umount
 
