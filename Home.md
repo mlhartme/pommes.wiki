@@ -36,19 +36,19 @@ By default, database commands modify your local database only. In addition, you 
 
 You might want to setup a cron job to set up your database automatically every night. and you can setup post-commit hooks to trigger database-add (and database-remove) calls after every pom.xml change.
 
-## Search Commands
+## Find Command
 
 Pommes stores three fields for every project added to the database:
 * the origin, i.e. the svn url of the pom.xml
 * the coordinates, i.e. groupId:artifactId:version
 + the dependencies, i.e. coordinates of all dependencies and the parent.
 
-The simplest search command is `pommes find foo`. It lists projects that have a `foo` substring in their origin or coordinates.
+`pommes find foo` lists all projects that have a `foo` substring in their origin or coordinates.
 
 Next, you can search for specific fields:
-* `pommes find @bar` lists projects that a `bar` substring in their origin
-* `pommes find :baz` lists projects that a `baz` substring in their coordinates.
-* `pommes find :-abc` lists projects that have an `abc` substring in their dependencies.
+* `pommes find @bar` lists projects with a `bar` substring in their origin
+* `pommes find :baz` lists projects with a `baz` substring in their coordinates.
+* `pommes find :-abc` lists projects with an `abc` substring in their dependencies.
 
 Finally, you can combine queries with `+`. 
 
@@ -71,11 +71,6 @@ Pommes maintains a list of mount points (in `~/.pommes.fstab`) to provide bulk-s
 
     search commands
       'find' query          print projects matching this query
-      'users' '-all'? '-branch'? gav?
-                            print projects that use the specified artifact as a dependency of parent;
-                            use -branch to search in branch projects only
-                            use -all to search all projects; default is to search trunk projects only
-                            (gav defaults to current project)
 
     mount commands
       'mount' query         checkout matching projects; skips existing checkouts;
