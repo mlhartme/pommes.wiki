@@ -57,9 +57,24 @@ Example queries:
 * :=sushi+@trunk same as before, but also lists projects with origins like `.../trunk-old/...`
 * :=sushi+trunk samee as before, but also lists projects whose coordinates contain `trunk`
 
-## Mounting
+## Mount commands
 
-Pommes maintains a list of mount points (in `~/.pommes.fstab`) to provide bulk-svn operations. 
+Use the 'mount' command to checkout all projects matching your query.
+
+Before you can use this command, you have to create a file `~/.pommes.fstab` in your home directory. This file configures where you want checkouts to show up on your disk. For example
+
+    https://svn.first.org/some/path` /home/foo/pommes/first
+    https://svn.second.com/other/path` /home/foo/pommes/second
+
+tells Pommes checkouts from `https://svn.mycompany.org/some/path` into the `first` directory, and checkouts from `https://svn.second.com/other/path` into the `second`directory.
+
+Now you can run `pommes mount @trunk` to checkout all trunks. Note that you'll get an error message if you have matches without a mount point configured.
+
+### Umount
+
+The `umount` command is equivalent to removing checkouts from your disk with `rm -rf`, but it also checks for uncommitted changes before changing anything. 
+
+In addition, you can use the `-stale` option, to remove only checkouts that have been removed from the database. For example, if you have all trunk of your company checked out under /home/foo/trunk, you can run `pommes umount -stale /home/foo/trunk` to remove checkouts that are no longer used.
 
 ## Usage message
 
