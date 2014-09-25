@@ -13,8 +13,7 @@ Prerequisites
 * Java 7 or higher
 * Linux or Mac
 
-### Install the application
-
+Install the application
 * download the latest`application.sh` file from [maven central](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22net.oneandone%22%20AND%20a%3A%22pommes%22) 
 * save it with name `pommes` into a directory that's in your path; make sure it's executable
 * test it by running `pommes`, you should get a usage message with all available pommes commands
@@ -27,7 +26,7 @@ Prerequisites
       }
 
 
-### Setup database
+## Database commands
 
 Pommes provides three database commands: `database-add` and `database-remove` to add and remove projects, and `database-clear` to remove all projects from the database.
 
@@ -37,23 +36,28 @@ By default, database commands modify your local database only. In addition, you 
 
 You might want to setup a cron job to set up your database automatically every night. and you can setup post-commit hooks to trigger database-add (and database-remove) calls after every pom.xml change.
 
-## Usage
+## Search Commands
 
-### Searching
+Pommes stores three fields for every project added to the database:
+* the origin, i.e. the svn url of the pom.xml
+* the coordinates, i.e. groupId:artifactId:version
++ the dependencies, i.e. coordinates of all dependencies and the parent.
 
-Find projects whose coordinates or origin (i.e. svn location) contains =sushi=:
+The simplest search command is `pommes find foo`. It lists projects that have a `foo` substring in their origin or coordinates.
 
-`pommes find sushi`
+Next, you can search for specific fields:
+* `pommes find @bar` lists projects that a `bar` substring in their origin
+* `pommes find :baz` lists projects that a `baz` substring in their coordinates.
+* `pommes find :-abc` lists projects that have an `abc` substring in their dependencies.
 
-To list all projects in the database, you can use
+Finally, you can combine queries with `+`. 
 
-`pommes find ""`
+Example queries:
+* :-sushi+@/trunk/ lists projects in trunk that have a sushi dependency. 
+* :=sushi+@trunk same as before, but also lists projects with origins like `.../trunk-old/...`
+* :=sushi+trunk samee as before, but also lists projects whose coordinates contain `trunk`
 
-You can find all projects that use sushi as a dependency:
-
-`pommes users net.oneondone:sushi`
-
-### Mounting
+## Mounting
 
 Pommes maintains a list of mount points (in `~/.pommes.fstab`) to provide bulk-svn operations. 
 
