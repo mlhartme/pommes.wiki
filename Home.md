@@ -16,9 +16,9 @@ Prerequisites
 ### Install the application
 
 * download the latest`application.sh` file from [maven central](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22net.oneandone%22%20AND%20a%3A%22pommes%22) 
-* save it with names `pommes` into a directory that's in your path; make sure it's executable
-* test it by running `pommes version`, it should print the version information
-* define a `goto` shell function
+* save it with name `pommes` into a directory that's in your path; make sure it's executable
+* test it by running `pommes`, you should get a usage message with all available pommes commands
+* define a `goto` shell function:
 
       goto () 
       { 
@@ -29,13 +29,13 @@ Prerequisites
 
 ### Setup database
 
-Use `pommes database-add https://svn.mycompany.org/` to add your poms to the database.
-Now you're ready to use pommes on your machine.
+Pommes provides three database commands: `database-add` and `database-remove` to add and remove projects, and `database-clear` to remove all projects from the database.
 
-Optionally, you can also setup a global database, so others can use it too. 
-In this case, define an environment variable POMMES_GLOBAL pointing to a zip file in a webdav location and run you database command with the `-upload` option. Other users (with the same POMMES_GLOBAL environment variable) on other machines automatically download this file and thus share the same database.
+Use `pommes database-add https://svn.mycompany.org/some/path` to crawl the specified svn url and add the resulting projects to your database. Now you're ready to use pommes on your machine. E.g. you can use `pommes find ""` to list all projects in the database. Note that database-add updates projects if they are already in the database, so you don't get duplicate projects.
 
-You might want to setup a cronjob to run this automatically every night. You can also add post-commit hooks to trigger database-add (and database-remove) calls after every pom.xml change.
+By default, database commands modify your local database only. In addition, you can setup a global database, so others can use it too. In this case, define an environment variable POMMES_GLOBAL and points to a zip file in a webdav location. Then run your database commands with the `-upload` option to modify both the local and the global database. Other users on other machines - with the same POMMES_GLOBAL environment variable - automatically initialize their local database from the global one.
+
+You might want to setup a cron job to set up your database automatically every night. and you can setup post-commit hooks to trigger database-add (and database-remove) calls after every pom.xml change.
 
 ## Usage
 
