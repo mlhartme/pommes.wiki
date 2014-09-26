@@ -26,6 +26,9 @@ Install the application
           rm ~/.pommes.goto
       }
 
+Current Limitations
+* multi-module projects are not handles properly: only the top-level pom is added to the database.
+
 ## Database commands
 
 Pommes provides three command to modify the database: `database-add` and `database-remove` to add and remove projects, and `database-clear` removes all projects from the database.
