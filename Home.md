@@ -1,9 +1,11 @@
 # Pommes
 
-Pommes is a pom database tool. It's a command line tool with commands to
-* crawl svn and add matching poms to the database
+Pommes is a project database tool. It's a command line tool with commands to
+* crawl svn and add matching projects to the database
 * search the database by coordinates, dependencies or svn location 
 * perform bulk-svn operations, e.g. checkout all trunks
+
+Pommes supports maven projects with a pom.xml file and php projects with a composer.json file. Note that php support is very basic. The name Pommes stands for "many poms".
 
 The database is a Lucene database.
 
@@ -31,7 +33,7 @@ Current Limitations
 
 ## Database commands
 
-Pommes provides three command to modify the database: `database-add` and `database-remove` to add and remove projects, and `database-clear` removes all projects from the database.
+Pommes provides three command to modify the database: `database-add` and `database-remove` to add/remove projects, and `database-clear` to remove all projects.
 
 Use `pommes database-add https://svn.mycompany.org/some/path` to crawl the specified svn url and add the resulting projects to your database. Now you're ready to use pommes on your machine. E.g. you can use `pommes find ""` to list all projects in the database. Note that `database-add` overwrites projects already in the database, so you don't get duplicate projects from duplicate add commands.
 
@@ -42,7 +44,7 @@ You might want to setup a cron job to fill your database automatically every nig
 ## Find Command
 
 Pommes stores three fields for every project added to the database:
-* origin: the svn url of the pom.xml
+* origin: the svn url of the project file (pom.xml or composer.json)
 * gav: groupId:artifactId:version coordinates of the project
 + dependencies: coordinates of all direct dependencies and the parent.
 
@@ -54,9 +56,9 @@ Next, you can search for specific fields:
 * `pommes find :-abc` lists projects with an `abc` substring in their dependencies.
 
 Finally, you can combine queries with `+`. For example
-* :-sushi+@/trunk/ lists trunk projects that have a sushi dependency. 
-* :=sushi+@trunk same as before, but also matches projects with origins like `.../trunk-old/...`
-* :=sushi+trunk same as before, but also matches projects whose coordinates contain `trunk`
+* `:-sushi+@/trunk/` lists trunk projects that have a sushi dependency. 
+* `:=sushi+@trunk` same as before, but also matches projects with origins like `.../trunk-old/...`
+* `:=sushi+trunk` same as before, but also matches projects whose coordinates contain `trunk`
 
 ## Mount commands
 
@@ -64,14 +66,14 @@ You can use mount commands to perform bulk-svn operations, like checking out all
 
 ### fstab 
 
-Before you can use mount commands, you have to create a file `~/.pommes.fstab` in your home directory. This file configures where you want checkouts to show up on your disk. For example
+Before you can use mount commands, you have to create a file `~/.pommes.fstab` in your home directory. This file contains a list of mount points to configures where you want checkouts to show up on your disk. For example
 
     https://svn.first.org/some/path` /home/foo/pommes/first
     https://svn.second.com/other/path` /home/foo/pommes/second
 
-defines two mount points that configure Pommes to checkout projects from `https://svn.first.org/some/path` into the `first` directory, and checkouts from `https://svn.second.com/other/path` into the `second` directory. For example, a project in 'https://svn.first.org/some/path/apps/foo' would be checked out to `/home/foo/pommes/first/apps/foo`
+configures Pommes to checkout projects from `https://svn.first.org/some/path` into the `first` directory, and checkouts from `https://svn.second.com/other/path` into the `second` directory. For example, a project in 'https://svn.first.org/some/path/apps/foo' would be checked out to `/home/foo/pommes/first/apps/foo`
 
-You can edit this file manually, or if you just want to add a new mount point, you can use =pommes fstab-add url directory=.
+You can edit this file manually, or - if you just want to add a new mount point - you can use =pommes fstab-add url directory=.
 
 ### Mount
 
@@ -83,7 +85,7 @@ Before changing anything on your disk, the mount command presents a selection of
 
 The `umount` command is equivalent to removing checkouts from your disk with `rm -rf`, but it also checks for uncommitted changes before changing anything. Similar the 'mount' command, it asks before changing anything on your disk.
 
-In addition, you can use the `-stale` option to remove only checkouts that have been removed from the database. For example, if you have all trunk of your company checked out under /home/foo/trunk, you can run `pommes umount -stale /home/foo/trunk` to remove checkouts that are no longer used.
+In addition, you can use the `-stale` option to remove only checkouts that have been removed from the database. For example, if you have all trunk of your company checked out under `/home/foo/trunk`, you can run `pommes umount -stale /home/foo/trunk` to remove checkouts that are no longer used.
 
 ## Usage message
 
