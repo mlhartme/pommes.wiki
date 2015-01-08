@@ -73,6 +73,8 @@ configures Pommes to checkout projects from `https://svn.first.org/some/path` in
 
 You can edit this file manually, or - if you just want to add a new mount point - you can use `pommes fstab-add url directory`.
 
+Pommes allows to have multiple mount point for that same svn url, as long as they point to different directories. However, it's forbidden to us the same directory or (direct or indirect) subdirectories already used in other mount points.
+
 ### Mount
 
 `pommes mount @/trunk/` checks out all trunks. Note that you'll get an error message if you have matches without a mount point configured.
