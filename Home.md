@@ -19,9 +19,11 @@ Install the application
 * download the latest`application.sh` file from [maven central](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22net.oneandone%22%20AND%20a%3A%22pommes%22) 
 * save it with name `setup-pommes` and make sure it's executable
 * add 
+
       eval "`setup-pommes'"
-  to you shell initialization script (e.g. =.bashrc=)
-* restart your shel
+
+  to your shell initialization (e.g. =.bashrc=)
+* restart your shell
 * test it by running `pommes`, you should get a usage message listing available commands
 
 Current Limitations
