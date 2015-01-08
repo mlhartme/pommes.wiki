@@ -5,7 +5,7 @@ Pommes is a project database tool. It's a command line tool with commands to
 * search the database by coordinates, dependencies or svn location 
 * perform bulk-svn operations, e.g. checkout all trunks
 
-Pommes supports maven projects with a pom.xml file and php projects with a composer.json file. Note that php support is very basic. The name Pommes stands for "many poms".
+Pommes supports Maven projects with a pom.xml file and php projects with a composer.json file. Note that php support is very basic. The name Pommes stands for "many poms".
 
 The database is a Lucene database.
 
@@ -17,16 +17,12 @@ Prerequisites
 
 Install the application
 * download the latest`application.sh` file from [maven central](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22net.oneandone%22%20AND%20a%3A%22pommes%22) 
-* save it with name `pommes` into a directory that's in your path; make sure it's executable
+* save it with name `setup-pommes` and make sure it's executable
+* add 
+      eval "`setup-pommes'"
+  to you shell initialization script (e.g. =.bashrc=)
+* restart your shel
 * test it by running `pommes`, you should get a usage message listing available commands
-* define a `goto` shell function:
-
-      goto () 
-      { 
-          pommes goto $1 || return 1;
-          source ~/.pommes.goto
-          rm ~/.pommes.goto
-      }
 
 Current Limitations
 * multi-module projects are not handles properly: only the top-level pom is added to the database.
