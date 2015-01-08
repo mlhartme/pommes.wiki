@@ -79,6 +79,8 @@ You can edit this file manually, or - if you just want to add a new mount point 
 
 Before changing anything on your disk, the mount command presents a selection of the checkouts to perform, and you can pick one, multiple (separated with blanks) or all of them. Or you can abort.
 
+If a checkout already exists on your disk, it is not touched. This is useful to checkout newly created projects by just re-running your mount command.
+
 ### Umount
 
 The `umount` command is equivalent to removing checkouts from your disk with `rm -rf`, but it also checks for uncommitted changes before changing anything. Similar the 'mount' command, it asks before changing anything on your disk.
