@@ -20,9 +20,9 @@ Install the application
 * save it with name `setup-pommes` and make sure it's executable
 * add 
 
-      eval "`setup-pommes'"
+        eval "`setup-pommes`" 
 
-  to your shell initialization (e.g. =.bashrc=)
+  to your shell initialization (e.g. `.bashrc`)
 * restart your shell
 * test it by running `pommes`, you should get a usage message listing available commands
 
