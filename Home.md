@@ -12,7 +12,7 @@ The database is a Lucene database.
 ## Setup
 
 Prerequisites
-* Java 7 or higher
+* Java 8 or higher
 * Linux or Mac
 
 Install the application
