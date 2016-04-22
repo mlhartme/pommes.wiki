@@ -31,13 +31,13 @@ Current Limitations
 
 ## Database commands
 
-Pommes provides three command to modify the database: `database-add` and `database-remove` to add/remove projects, and `database-clear` to remove all projects.
+Pommes provides three commands to modify the database: `database-add` and `database-remove` to add/remove projects, and `database-clear` to remove all projects.
 
 Use `pommes database-add https://svn.mycompany.org/some/path` to crawl the specified svn url and add the resulting projects to your database. After that, you're ready to use pommes on your machine. E.g. you can use `pommes find ""` to list all projects in the database. Note that `database-add` overwrites projects already in the database, so you don't get duplicate projects from duplicate add commands.
 
-By default, database commands modify your local database only. In addition, you can setup a global database, so others can use it too. In this case, define an environment variable `POMMES_GLOBAL` and point it to a zip file in a webdav location. Then run your database commands with the `-upload` option to modify both the local and the global database. Other users on other machines - with the same `POMMES_GLOBAL` environment variable - automatically initialize their local database from the global one.
+By default, database commands modify your local database only. In addition, you can setup a global database, so others can use it, too. In this case, define an environment variable `POMMES_GLOBAL` and point it to a zip file in a webdav location. Then run your database commands with the `-upload` option to modify both the local and the global database. Other users on other machines – with the same `POMMES_GLOBAL` environment variable – automatically initialize their local database from the global one.
 
-You might want to setup a cron job to fill your database automatically every night. Alternatively, you can setup post-commit hooks to trigger `database-add` and `database-remove` calls after every pom.xml change.
+You might want to setup a cron job to fill your database automatically every night. Alternatively, you can setup post-commit hooks to trigger `database-add` and `database-remove` calls after each committed pom.xml modification.
 
 ## Find Command
 
@@ -60,20 +60,20 @@ Finally, you can combine queries with `+`. For example
 
 ## Mount commands
 
-You can use mount commands to perform bulk-svn operations, like checking out all trunks.
+You can use mount commands to perform bulk-svn operations like checking out all trunks.
 
 ### fstab 
 
-Before you can use mount commands, you have to create a file `~/.pommes.fstab` in your home directory. This file contains a list of mount points to configures where you want checkouts to show up on your disk. For example
+Before you can use mount commands, you have to create a file `~/.pommes.fstab` in your home directory. This file contains a list of mount points to configure where you want checkouts to show up on your disk. For example
 
     https://svn.first.org/some/path` /home/foo/pommes/first
     https://svn.second.com/other/path` /home/foo/pommes/second
 
 configures Pommes to checkout projects from `https://svn.first.org/some/path` into the `first` directory, and checkouts from `https://svn.second.com/other/path` into the `second` directory. For example, a project in 'https://svn.first.org/some/path/apps/foo' would be checked out to `/home/foo/pommes/first/apps/foo`
 
-You can edit this file manually, or - if you just want to add a new mount point - you can use `pommes fstab-add url directory`.
+You can edit this file manually, or – if you just want to add a new mount point – you can use `pommes fstab-add url directory`.
 
-Pommes allows to have multiple mount point for that same svn url, as long as they point to different directories. However, it's forbidden to use the same directory or (direct or indirect) subdirectories already used in other mount points.
+Pommes allows to have multiple mount points for that same svn url, as long as they point to different directories. However, it's forbidden to use the same directory or (direct or indirect) subdirectories already used in other mount points.
 
 ### Mount
 
